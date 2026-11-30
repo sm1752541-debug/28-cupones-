@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para tus 28</title>
+  <title>Cupones de Cumpleaños - Lemner</title>
   <style>
     :root {
       --bg-color: #0d0d0d;
@@ -88,6 +89,23 @@
       transform: scale(0.96);
     }
 
+    .btn-rules {
+      background-color: var(--card-bg);
+      color: var(--accent-color);
+      border: 1px solid var(--card-border);
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-rules:active {
+      border-color: var(--accent-color);
+    }
+
     .btn-redeem {
       background-color: transparent;
       color: var(--accent-color);
@@ -113,7 +131,7 @@
     }
 
     .header h1 {
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 700;
     }
 
@@ -203,6 +221,113 @@
       border-radius: 12px;
       margin-top: 10px;
     }
+
+    /* Modal de Reglamento */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      position: relative;
+      text-align: left;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #2a2a2a;
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .rules-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-right: 35px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #ccc;
+      line-height: 1.45;
+    }
+
+    .rules-list strong {
+      color: #fff;
+    }
+
+    .rules-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--card-border);
+      color: #fff;
+    }
+
+    .special-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #ccc;
+    }
+
+    .special-list li::before {
+      content: "• ";
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .golden-rule {
+      background-color: #121212;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: #ddd;
+      line-height: 1.45;
+    }
+
+    .golden-rule-title {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
@@ -210,7 +335,7 @@
   <!-- Screen 1: Welcome -->
   <div id="welcome-screen" class="screen">
     <div class="big-number">28</div>
-    <div class="subtitle">Para tus 28.</div>
+    <div class="subtitle">Para tus 28, Lemner.</div>
     <div class="tagline">28 oportunidades para cobrarme cosas.</div>
     <button class="btn-main" onclick="openCoupons()">ABRIR</button>
   </div>
@@ -218,42 +343,78 @@
   <!-- Screen 2: Coupons Grid -->
   <div id="coupons-screen" class="screen">
     <div class="header">
-      <h1>🖤 28 CUPONES</h1>
+      <h1>🎟️ CUPONES DE CUMPLEAÑOS – LEMNER</h1>
       <p>Toca uno para ver el detalle o canjearlo</p>
+      <button class="btn-rules" onclick="toggleRules(true)">📜 VER REGLAMENTO</button>
     </div>
     <div class="grid" id="coupons-container"></div>
   </div>
 
+  <!-- Modal: Reglamento -->
+  <div id="rules-modal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="toggleRules(false)">✕</button>
+      <div class="rules-title">📜 REGLAMENTO DE LOS CUPONES</div>
+      
+      <ul class="rules-list">
+        <li><strong>1. Uso único:</strong> cada cupón puede utilizarse una sola vez.</li>
+        <li><strong>2. Exclusividad:</strong> todos los cupones son exclusivamente para Lemner.</li>
+        <li><strong>3. No transferibles:</strong> no se pueden prestar, regalar ni compartir.</li>
+        <li><strong>4. No reembolsables:</strong> ningún cupón puede cambiarse por dinero.</li>
+        <li><strong>5. Sin vencimiento:</strong> los cupones no tienen fecha de caducidad.</li>
+        <li><strong>6. Con reservación:</strong> algunos cupones requieren coordinación previa.</li>
+        <li><strong>7. Sorpresa:</strong> los cupones secretos no revelan su contenido hasta el momento del canje.</li>
+        <li><strong>8. Consentimiento:</strong> cualquier experiencia íntima debe ser deseada por ambos.</li>
+        <li><strong>9. Disponibilidad:</strong> el canje se coordina según nuestros tiempos.</li>
+        <li><strong>10. No acumulables:</strong> dos cupones no pueden combinarse en un mismo canje, salvo autorización especial.</li>
+      </ul>
+
+      <div class="rules-section-title">CONDICIÓN ESPECIAL: MASAJE SIN LÍMITE 💆🏻‍♀️</div>
+      <ul class="special-list">
+        <li>Sin límite de duración.</li>
+        <li>Exclusivo para Lemner.</li>
+        <li>No transferible.</li>
+        <li>No reembolsable.</li>
+        <li>Se permiten pausas cuando sean necesarias.</li>
+      </ul>
+
+      <div class="golden-rule">
+        <div class="golden-rule-title">REGLA DE ORO 🖤</div>
+        Estos cupones son regalos para disfrutar juntos. Ninguno obliga a realizar algo que alguno de los dos no quiera.
+      </div>
+    </div>
+  </div>
+
   <script>
     const couponsData = [
-      { id: "01", title: "PLAN SECRETO 🎟️", desc: "Yo me encargo de organizarlo. Tu única misión es estar listo." },
-      { id: "02", title: "HOY ES TU DÍA 👑", desc: "Por unas horas, tienes el control absoluto del plan." },
-      { id: "03", title: "MASAJE VIP 💆🏻‍♂️", desc: "Sin cronómetro. Se termina cuando tú digas." },
-      { id: "04", title: "REGALO A LA CARTA 🎁", desc: "Dime qué se te antoja recibir y vemos cómo hacerlo realidad." },
-      { id: "05", title: "OPERACIÓN “ALÍSTATE” 🕶️️", desc: "No necesitas saber dónde vamos. Solo prepárate y sígueme la corriente." },
-      { id: "06", title: "TÚ PONES LA PELÍCULA 🍿", desc: "Y yo acepto mi destino sin comentarios. 😂" },
-      { id: "07", title: "PASE LIBRE 😌", desc: "Una pequeña travesura queda oficialmente perdonada." },
-      { id: "08", title: "ESTA VEZ INVITO YO 💸", desc: "El plan puede ser tuyo, pero la cuenta es mía." },
-      { id: "09", title: "FUERA DE LA RUTINA 🎟️", desc: "Vamos a hacer algo que normalmente no haríamos." },
-      { id: "10", title: "ELIGE ENTRE TRES 🎯", desc: "Tres planes, una elección y cero posibilidad de decir “me da igual”." },
-      { id: "11", title: "LENCERÍA PARA TI 🔥", desc: "Hoy tú decides cuál de mis conjuntos quieres ver." },
-      { id: "12", title: "BESOS SIN RELOJ 💋", desc: "No hay prisa. No hay horario. Solo nosotros." },
-      { id: "13", title: "CARTA GANADORA 🃏", desc: "Una discusión queda a tu favor. Guárdala para cuando realmente la necesites. 😂" },
-      { id: "14", title: "NO PREGUNTES 🤫", desc: "Tengo algo preparado. Tu trabajo es dejarte sorprender." },
-      { id: "15", title: "RETO A TU NOVIA 😈", desc: "Ponme un reto y veremos si de verdad me atrevo." },
-      { id: "16", title: "MODO CONSENTIDO 👑", desc: "Hoy te toca recibir mimos, atención y todo el cariño que pueda darte." },
-      { id: "17", title: "CUPÓN DEL SÍ ✔️", desc: "Una petición razonable obtiene un “sí” automático." },
-      { id: "18", title: "MODO AVIÓN 📵", desc: "Una cita sin teléfonos, notificaciones ni interrupciones." },
-      { id: "19", title: "ESCOGE EL LUGAR 📍", desc: "El destino lo eliges tú. Yo me encargo de que el resto funcione." },
-      { id: "20", title: "PUERTA CERRADA 🖤", desc: "Una noche para olvidarnos del reloj y del resto del mundo." },
-      { id: "21", title: "SIN REGLAS 🔥", desc: "Lencería, confianza y libertad para explorar juntos." },
-      { id: "22", title: "SOLO NOSOTROS 🖤", desc: "Privacidad, calma y tiempo de calidad para los dos." },
-      { id: "23", title: "BDSM SIN MIEDO ⛓️", desc: "Una oportunidad para explorar roles y juegos de confianza juntos, sin vergüenza." },
-      { id: "24", title: "UNA PRENDA MENOS 😈", desc: "Para cuando queramos subirle un poquito la temperatura a la noche." },
-      { id: "25", title: "UNA PRENDA MENOS… AFUERA 🔥", desc: "Durante una salida, puedes señalar el momento y empieza nuestro pequeño secreto." },
-      { id: "26", title: "ELIGE MI LOOK 👠", desc: "Esta vez tú decides qué outfit voy a llevar para nuestra cita." },
-      { id: "27", title: "PARA GUARDAR 😏", desc: "No se canjea por impulso. Se reserva para ese momento en que ambos digamos: “ahora”." },
-      { id: "28", title: "CARTA EN BLANCO 🖤", desc: "Tú propones el plan y entre los dos decidimos cómo convertirlo en una experiencia inolvidable." }
+      { id: "01", title: "EL PLAN ES MÍO 😈", desc: "Una cita organizada completamente por mí." },
+      { id: "02", title: "ATENCIÓN EXCLUSIVA 🖤", desc: "Una noche donde eres el centro de mi atención." },
+      { id: "03", title: "BESOS CON INTERESES 💋", desc: "Cada beso puede generar otro." },
+      { id: "04", title: "MASAJE SIN LÍMITE 💆🏻‍♀️", desc: "Todo el tiempo que quieras, mis manos son tuyas." },
+      { id: "05", title: "HOY TE PROVOCO 😏", desc: "Una tarde de coqueteo sin interrupciones." },
+      { id: "06", title: "NOCHES DE HOTEL 🥂", desc: "Una escapada especial para dos." },
+      { id: "07", title: "PENDIENTE DE ELEGIR ✨", desc: "Espacio reservado para una sorpresa especial." },
+      { id: "08", title: "YO TOMO LA INICIATIVA 👠", desc: "Esta vez yo preparo la sorpresa." },
+      { id: "09", title: "UNA FANTASÍA PENDIENTE 🔥", desc: "Elegimos una fantasía que ambos queramos cumplir." },
+      { id: "10", title: "OJOS QUE NO VEN 🙈", desc: "Experiencia sorpresa con los ojos vendados." },
+      { id: "11", title: "LENCERÍA PRIVADA 🖤", desc: "Un conjunto elegido para una ocasión especial." },
+      { id: "12", title: "PROVOCACIÓN LENTA 🌶️", desc: "Una sesión de seducción sin apuros." },
+      { id: "13", title: "SIETE MINUTOS MÁS 😈", desc: "Siete minutos adicionales de besos y caricias." },
+      { id: "14", title: "PROHIBIDO SER TÍMIDO 🤭", desc: "Una noche para dejar salir nuestro lado atrevido." },
+      { id: "15", title: "STRIPTEASE PRIVADO 💋", desc: "Un espectáculo exclusivo." },
+      { id: "16", title: "CAMBIO DE ROLES 🎭", desc: "Hoy interpretamos otros papeles." },
+      { id: "17", title: "TÚ DAS LAS ÓRDENES 👑", desc: "Tú eliges cómo quieres que te consienta." },
+      { id: "18", title: "YO PONGO LAS REGLAS ⛓️", desc: "Una noche de iniciativa y juegos consensuados." },
+      { id: "19", title: "SIN PRISA, SIN RELOJ 🌙", desc: "Una noche para explorar nuestra intimidad." },
+      { id: "20", title: "JUEGO DE TENTACIÓN 🎲", desc: "Un juego de retos atrevidos para dos." },
+      { id: "21", title: "SIN REGLAS… PERO CON GANAS 🔥", desc: "Una noche para salir de la rutina." },
+      { id: "22", title: "SOLO NOSOTROS 🖤", desc: "Tiempo exclusivo sin distracciones." },
+      { id: "23", title: "UNA PRENDA MENOS 😈", desc: "Un reto de seducción." },
+      { id: "24", title: "ELIGE MI LOOK 👠", desc: "Tú escoges cómo me visto para nuestra cita." },
+      { id: "25", title: "ESTA NOCHE NO SE OLVIDA 🔥", desc: "Una sorpresa íntima preparada por mí." },
+      { id: "26", title: "CAPRICHO CUMPLIDO 🎁", desc: "Un deseo especial que intentaré cumplir." },
+      { id: "27", title: "EL COMODÍN SECRETO 🃏", desc: "Un cupón cuyo contenido descubrirás al canjearlo." },
+      { id: "28", title: "CARTA EN BLANCO 🖤", desc: "Tú propones y decidimos juntos qué hacer." }
     ];
 
     function openCoupons() {
@@ -262,11 +423,21 @@
       renderCoupons();
     }
 
+    function toggleRules(show) {
+      document.getElementById('rules-modal').style.display = show ? 'flex' : 'none';
+    }
+
+    function closeModalOutside(event) {
+      if (event.target.id === 'rules-modal') {
+        toggleRules(false);
+      }
+    }
+
     function renderCoupons() {
       const container = document.getElementById('coupons-container');
       container.innerHTML = '';
 
-      const redeemedList = JSON.parse(localStorage.getItem('redeemedCoupons') || '[]');
+      const redeemedList = JSON.parse(localStorage.getItem('redeemedCoupons_lemner') || '[]');
 
       couponsData.forEach(coupon => {
         const isRedeemed = redeemedList.includes(coupon.id);
@@ -308,13 +479,14 @@
 
     function redeemCoupon(event, id) {
       event.stopPropagation();
-      let redeemedList = JSON.parse(localStorage.getItem('redeemedCoupons') || '[]');
+      let redeemedList = JSON.parse(localStorage.getItem('redeemedCoupons_lemner') || '[]');
       if (!redeemedList.includes(id)) {
         redeemedList.push(id);
-        localStorage.setItem('redeemedCoupons', JSON.stringify(redeemedList));
+        localStorage.setItem('redeemedCoupons_lemner', JSON.stringify(redeemedList));
       }
       renderCoupons();
     }
   </script>
 </body>
 </html>
+
